@@ -1,0 +1,153 @@
+:root {
+  --page-bg: #1c1c1c;
+  --header-bg: #6943ff;
+  --results-bg: #f4f4f4;
+  --card-bg: #ffffff;
+  --card-title: #5a537b;
+  --card-text: #353535;
+}
+
+/* Dark version of the design, follows the device's theme setting */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --results-bg: #1f2937;
+    --card-bg: #273549;
+    --card-title: #ccc1ff;
+    --card-text: #ffffff;
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  background: var(--page-bg);
+  font-family: "Inter", system-ui, sans-serif;
+  text-align: center;
+}
+
+.converter {
+  width: 100%;
+  max-width: 550px;
+}
+
+/* Header */
+.converter-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 35px 24px 34px;
+  background: var(--header-bg);
+}
+
+h1 {
+  margin-bottom: 32px;
+  color: #ffffff;
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+}
+
+#input-el {
+  width: 117px;
+  height: 83px;
+  margin-bottom: 25px;
+  border: 2px solid #b295ff;
+  border-radius: 5px;
+  background: transparent;
+  color: #ffffff;
+  font: inherit;
+  font-size: 58px;
+  font-weight: 800;
+  text-align: center;
+  appearance: textfield;
+  -moz-appearance: textfield;
+  padding: 0 8px;
+}
+
+/* Let the box grow with longer numbers in browsers that support it */
+@supports (field-sizing: content) {
+  #input-el {
+    field-sizing: content;
+    width: auto;
+    min-width: 117px;
+    max-width: 100%;
+  }
+}
+
+/* Hide the number arrows */
+#input-el::-webkit-outer-spin-button,
+#input-el::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+#convert-btn {
+  width: 117px;
+  height: 42px;
+  border: none;
+  border-radius: 5px;
+  background: #ffffff;
+  color: #3d3d3d;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+#convert-btn:hover {
+  background: #ece8ff;
+}
+
+#input-el:focus-visible,
+#convert-btn:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
+}
+
+/* Results */
+.results {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 36px 25px;
+  background: var(--results-bg);
+}
+
+.card {
+  padding: 28px 16px 25px;
+  border-radius: 5px;
+  background: var(--card-bg);
+}
+
+.card h2 {
+  margin-bottom: 10px;
+  color: var(--card-title);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.card p {
+  color: var(--card-text);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+/* Small screens: fill the whole screen */
+@media (max-width: 550px) {
+  body {
+    padding: 0;
+    align-items: stretch;
+    background: var(--results-bg);
+  }
+}

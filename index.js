@@ -1,47 +1,80 @@
 /*
-1 meter = 3.281 feet
-1 liter = 0.264 gallon
-1 kilogram = 2.204 pound
+1 foot = 0.3048 meters
+1 gallon (US) = 3.785411784 liters
+1 pound = 0.45359237 kilograms
 */
 
 const button = document.getElementById("convert-btn")
 const inputEl = document.getElementById("input-el")
-let lengthEl = document.getElementById("length-el")
-let volumeEl = document.getElementById("volume-el")
-let massEl = document.getElementById("mass-el")
+const lengthEl = document.getElementById("length-el")
+const volumeEl = document.getElementById("volume-el")
+const massEl = document.getElementById("mass-el")
+
+// The metric to imperial values are worked out from the exact ones,
+// so converting in both directions always agrees
+const meters = 0.3048
+const feet = 1 / meters
+
+const liters = 3.785411784
+const gallons = 1 / liters
+
+const kilos = 0.45359237
+const pounds = 1 / kilos
+
+const maxInput = 1000000000000
 
 button.addEventListener("click", renderValues)
 
-// value
-
-const feet = 3.281
-const meters = 0.3048
-
-const gallons = 0.264
-const liters = 3.78541
-
-const pounds = 2.204
-const kilos = 0.453592
+inputEl.addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        renderValues()
+    }
+})
 
 
-function convertValue(metric){
-    let input = Number(inputEl.value)
-    return (input * metric).toFixed(3)
+// Returns a message if the input can't be converted, or "" if it is fine
+function getInputError() {
+    // The browser gives an empty value for text that isn't a number, like "1e"
+    if (inputEl.value === "") {
+        return "Please enter a number."
+    }
+
+    const input = Number(inputEl.value)
+
+    if (input <= 0) {
+        return "Please enter a number greater than 0."
+    }
+    if (input > maxInput) {
+        return "That number is too big. The maximum is 1 trillion."
+    }
+    return ""
+}
+
+
+function convertValue(input, rate) {
+    const result = input * rate
+
+    // toFixed(3) would show very small results as 0.000
+    if (result < 0.001) {
+        return result.toPrecision(3)
+    }
+    return result.toFixed(3)
 }
 
 
 function renderValues() {
+    const error = getInputError()
 
-    let input = Number(inputEl.value)
-
-    if (input <= 0) {
-        alert("Wrong Value!")
-        return  
-    }else{
-        lengthEl.textContent = `${input} meters = ${convertValue(feet)} feet | ${input} feet = ${convertValue(meters)} meters`
-
-        volumeEl.textContent = `${input} liters = ${convertValue(gallons)} gallons | ${input} gallons = ${convertValue(liters)} liters`
-
-        massEl.textContent = `${input} kilos = ${convertValue(pounds)} pounds | ${input} pounds = ${convertValue(kilos)} kilos`
+    if (error) {
+        alert(error)
+        return
     }
+
+    const input = Number(inputEl.value)
+
+    lengthEl.textContent = `${input} meters = ${convertValue(input, feet)} feet | ${input} feet = ${convertValue(input, meters)} meters`
+
+    volumeEl.textContent = `${input} liters = ${convertValue(input, gallons)} gallons | ${input} gallons = ${convertValue(input, liters)} liters`
+
+    massEl.textContent = `${input} kilos = ${convertValue(input, pounds)} pounds | ${input} pounds = ${convertValue(input, kilos)} kilos`
 }
